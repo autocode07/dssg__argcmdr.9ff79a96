@@ -116,10 +116,6 @@ def init_package(path=None, name='manage'):
         init_package([path], name)
         return
 
-    for module_info in pkgutil.walk_packages(path, f'{name}.'):
-        if not module_info.ispkg:
-            importlib.import_module(module_info.name)
-
 
 def execute(argv=None):
     parser = argparse.ArgumentParser(add_help=False)
