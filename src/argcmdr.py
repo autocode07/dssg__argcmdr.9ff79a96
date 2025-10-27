@@ -686,10 +686,14 @@ class GeneratedCommand:
     """Mix-in for manufactured commands."""
 
     def __init__(self, parser):
+        """Initialize the generated command and apply parser arguments."""
         super().__init__(parser)
-
-        for (args, kwargs) in self._args_:
-            parser.add_argument(*args, **kwargs)
+        
+        # Apply any stored parser arguments from decorators
+        if hasattr(self, '_args_'):
+            for parser_args, parser_kwargs in self._args_:
+                if parser_args or parser_kwargs:
+                    parser.add_argument(*parser_args, **parser_kwargs)
 
 
 class CommandMethod:
