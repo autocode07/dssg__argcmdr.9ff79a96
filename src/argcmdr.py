@@ -703,9 +703,13 @@ class CommandMethod:
     def __get__(self, instance, cls=None):
         if instance is None:
             return self
-
-        parent = instance[-1]
-        return self.__func__.__get__(parent)
+    
+        args = instance.__dict__.get('args')
+    
+        if args is None:
+            raise RuntimeError('parsed argument namespace not available at this stage')
+    
+        return args
 
 
 class WrappedCallable:
