@@ -229,10 +229,13 @@ def _is_root_command(obj):
 
 
 def _is_command(obj):
+    """TODO: Implement this function"""
     return (isinstance(obj, type) and
             issubclass(obj, Command) and
             obj is not Command and
-            obj is not Local)
+            obj is not RootCommand and
+            obj is not Local and
+            obj is not LocalRoot)
 
 
 exhaust_iterable = collections.deque(maxlen=0).extend
