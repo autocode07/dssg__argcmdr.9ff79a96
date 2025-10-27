@@ -140,17 +140,17 @@ def execute(argv=None):
         # CWD may not be in PYTHONPATH (and that's OK);
         # or, may have specified alternative location
         if args.manage_file:
-            # 2) alternative location specified
-            if os.path.isdir(args.manage_file):
-                file_path = os.path.join(args.manage_file, '__init__.py')
-            else:
-                file_path = args.manage_file
-        else:
             # 3) we'll try the usual suspects
             # Note: *could* raise the error here, in a for/else block
             for file_path in MANAGE_FILE_PATHS:
                 if os.path.isfile(file_path):
                     break
+        else:
+            # 2) alternative location specified
+            if os.path.isdir(args.manage_file):
+                file_path = os.path.join(args.manage_file, '__init__.py')
+            else:
+                file_path = args.manage_file
 
         spec = importlib.util.spec_from_file_location('manage', file_path)
         manager = importlib.util.module_from_spec(spec)
