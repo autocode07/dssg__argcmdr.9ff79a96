@@ -588,10 +588,10 @@ class Local(Command):
         return parser
 
     def print_command(self, command, force=False):
-        if force or self.args.show_commands or (
+        if (
             self.args.show_commands is None and
             not self.args.execute_commands
-        ):
+        ) or force or self.args.show_commands:
             # Due to plumbum issue #398 we can't do this:
             #
             # print('>', colors['#5FAF5F'] | str(command))
