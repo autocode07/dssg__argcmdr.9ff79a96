@@ -97,6 +97,14 @@ MANAGE_FILE_PATHS = (
 
 
 def init_package(path=None, name='manage'):
+
+    for module_info in pkgutil.walk_packages(path, f'{name}.'):
+        if not module_info.ispkg:
+            importlib.import_module(module_info.name)
+
+    if isinstance(path, str):
+        init_package([path], name)
+        return
     """Initialize (import) the submodules, and recursively the
     subpackages, of a "manage" package at ``path``.
 
@@ -111,14 +119,6 @@ def init_package(path=None, name='manage'):
         manager = sys.modules[name]
         init_package(manager.__path__, name)
         return
-
-    if isinstance(path, str):
-        init_package([path], name)
-        return
-
-    for module_info in pkgutil.walk_packages(path, f'{name}.'):
-        if not module_info.ispkg:
-            importlib.import_module(module_info.name)
 
 
 def execute(argv=None):
