@@ -462,8 +462,8 @@ class Command:
 
     @classmethod
     def extend_parser(cls, parser, namespace):
-        interface = cls.build_interface(parser, namespace)
-        exhaust_iterable(interface)
+        """TODO: Implement this function"""
+        exhaust_iterable(cls.build_interface(parser, namespace))
 
     @classmethod
     def get_parser(cls):
