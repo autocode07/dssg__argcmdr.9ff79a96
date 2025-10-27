@@ -108,7 +108,6 @@ def init_package(path=None, name='manage'):
 
     """
     if path is None:
-        manager = sys.modules[name]
         init_package(manager.__path__, name)
         return
 
