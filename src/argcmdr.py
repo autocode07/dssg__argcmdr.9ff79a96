@@ -552,38 +552,32 @@ class Local(Command):
     run_kws = frozenset(('retcode', 'timeout'))
 
     @classmethod
+    @classmethod
     def base_parser(cls):
         parser = super().base_parser()
         parser.add_argument(
-            '-q', '--quiet',
-            action='store_false',
-            default=True,
-            dest='foreground',
-            help="do not print command output",
-        )
-        parser.add_argument(
-            '-d', '--dry-run',
-            action='store_false',
-            default=True,
-            dest='execute_commands',
-            help="do not execute commands, "
-                 "but print what they are (unless --no-show is provided)",
-        )
-        parser.add_argument(
-            '-s', '--show',
+            '-s', '--show-commands',
             action='store_true',
             default=None,
-            dest='show_commands',
-            help="print command expressions "
-                 "(by default not printed unless dry-run)",
+            help="show commands as they are executed",
         )
         parser.add_argument(
-            '--no-show',
+            '-x', '--execute-commands',
+            action='store_true',
+            default=True,
+            help="execute commands (default: True)",
+        )
+        parser.add_argument(
+            '--no-execute-commands',
             action='store_false',
-            default=None,
-            dest='show_commands',
-            help="do not print command expressions "
-                 "(by default not printed unless dry-run)",
+            dest='execute_commands',
+            help="do not execute commands",
+        )
+        parser.add_argument(
+            '-f', '--foreground',
+            action='store_true',
+            default=False,
+            help="run commands in foreground",
         )
         return parser
 
