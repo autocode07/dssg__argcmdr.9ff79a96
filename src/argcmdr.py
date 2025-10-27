@@ -274,11 +274,6 @@ class Command:
         elif isinstance(head, int):
             if head >= 0:
                 raise ValueError(self.command_lookup_error_message % head)
-
-            try:
-                item = self.__parents__[-1 - head]
-            except IndexError:
-                raise IndexError(f"command {self.name} has no parent {head!r}")
         else:
             raise TypeError(self.command_lookup_error_message % head)
 
