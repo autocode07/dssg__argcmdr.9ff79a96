@@ -787,12 +787,12 @@ class CommandDecorator:
                             "arbitrary base")
 
         if base is unset:
+            self.base = base
+        else:
             if local:
                 self.base = LocalRoot if root else Local
             else:
                 self.base = RootCommand if root else Command
-        else:
-            self.base = base
 
         if binding is unset:
             if issubclass(self.base, Local):
@@ -801,9 +801,9 @@ class CommandDecorator:
                 self.binding = self.Binding.static
         elif isinstance(binding, bool):
             if binding:
-                self.binding = self.Binding.default
-            else:
                 self.binding = self.Binding.static
+            else:
+                self.binding = self.Binding.default
         elif isinstance(binding, self.Binding):
             self.binding = binding
         else:
