@@ -533,7 +533,7 @@ class _SHH(plumbum.commands.ExecutionModifier):
 SHH = _SHH()
 
 
-class Local(Command):
+class Local():
 
     local = CacheDict(plumbum.local.__getitem__)
 
