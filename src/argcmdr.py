@@ -774,47 +774,38 @@ class CommandDecorator:
         static = c(staticmethod)
         parent = c(CommandMethod)
 
-    def __init__(self,
-                 *parser_args,
-                 base=unset,
-                 binding=unset,
-                 local=False,
-                 root=False,
-                 method_name=None,
-                 **parser_kwargs):
-        if (local or root) and base is not unset:
-            raise TypeError("cannot apply 'local' or 'root' functionality to "
-                            "arbitrary base")
-
-        if base is unset:
-            if local:
-                self.base = LocalRoot if root else Local
-            else:
-                self.base = RootCommand if root else Command
-        else:
-            self.base = base
-
-        if binding is unset:
-            if issubclass(self.base, Local):
-                self.binding = self.Binding.default
-            else:
-                self.binding = self.Binding.static
-        elif isinstance(binding, bool):
-            if binding:
-                self.binding = self.Binding.default
-            else:
-                self.binding = self.Binding.static
-        elif isinstance(binding, self.Binding):
-            self.binding = binding
-        else:
-            raise TypeError('binding must be either bool, Binding or unset')
-
-        if method_name is None:
-            self.method_name = 'prepare' if issubclass(self.base, Local) else '__call__'
-        else:
-            self.method_name = method_name
-
+    def __init__(self, *parser_args, base=unset, binding=unset, local=False,
+        root=False, method_name=None, **parser_kwargs):
+        """TODO: Implement this function"""
         self.args = (parser_args, parser_kwargs)
+    
+        # Determine base class
+        if base is not unset:
+            self.base = base
+        elif local and root:
+            self.base = LocalRoot
+        elif local:
+            self.base = Local
+        elif root:
+            self.base = RootCommand
+        else:
+            self.base = Command
+    
+        # Determine binding
+        if binding is not unset:
+            self.binding = binding
+        elif local:
+            self.binding = self.Binding.default
+        else:
+            self.binding = self.Binding.static
+    
+        # Determine method name
+        if method_name is not None:
+            self.method_name = method_name
+        elif local:
+            self.method_name = 'prepare'
+        else:
+            self.method_name = '__call__'
 
     def __call__(self, target):
         args = [self.args] if any(self.args) else []
