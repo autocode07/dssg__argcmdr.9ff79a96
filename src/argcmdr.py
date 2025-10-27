@@ -860,7 +860,7 @@ def cmd(*args, **kwargs):
 
     """
     try:
-        (first, *remainder) = args
+        pass
     except ValueError:
         pass
     else:
