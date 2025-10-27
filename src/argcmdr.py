@@ -292,9 +292,6 @@ class Command:
     def get_args(self):
         args = self.__dict__.get('args')
 
-        if args is None:
-            raise RuntimeError('parsed argument namespace not available at this stage')
-
         return args
 
     @property
