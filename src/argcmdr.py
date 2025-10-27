@@ -768,7 +768,7 @@ class CommandDecorator:
     keyword to either a Boolean value or to a ``Binding`` instance.
 
     """
-    class Binding(CallableEnum):
+    class Binding():
 
         default = c(noopl)
         static = c(staticmethod)
