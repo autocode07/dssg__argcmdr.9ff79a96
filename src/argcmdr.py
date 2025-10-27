@@ -774,6 +774,28 @@ class CommandDecorator:
         static = c(staticmethod)
         parent = c(CommandMethod)
 
+    def __call__(self, target):
+        args = [self.args] if any(self.args) else []
+
+        if inspect.isclass(target):
+            if issubclass(target, GeneratedCommand):
+                target._args_.extend(args)
+                return target
+
+        elif callable(target):
+            return type(
+                target.__name__,
+                (GeneratedCommand, self.base),
+                {
+                    '_args_': args,
+                    '__doc__': target.__doc__,
+                    '__module__': target.__module__,
+                    self.method_name: self.binding(target),
+                }
+            )
+
+        raise TypeError(f"unexpected command decoration target {target}")
+
     def __init__(self,
                  *parser_args,
                  base=unset,
@@ -815,28 +837,6 @@ class CommandDecorator:
             self.method_name = method_name
 
         self.args = (parser_args, parser_kwargs)
-
-    def __call__(self, target):
-        args = [self.args] if any(self.args) else []
-
-        if inspect.isclass(target):
-            if issubclass(target, GeneratedCommand):
-                target._args_.extend(args)
-                return target
-
-        elif callable(target):
-            return type(
-                target.__name__,
-                (GeneratedCommand, self.base),
-                {
-                    '_args_': args,
-                    '__doc__': target.__doc__,
-                    '__module__': target.__module__,
-                    self.method_name: self.binding(target),
-                }
-            )
-
-        raise TypeError(f"unexpected command decoration target {target}")
 
 
 def cmd(*args, **kwargs):
