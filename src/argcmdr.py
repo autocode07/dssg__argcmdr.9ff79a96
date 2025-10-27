@@ -600,9 +600,6 @@ class Local(Command):
             formulation = ' '.join(map(str, command.formulate()))
             print('>', colors['#5FAF5F'] | formulation)
 
-    def get_user_signature(self):
-        return ((self.local,), {'target_name': 'prepare'})
-
     def __call__(self, args):
         commands = self._user_call()
 
